@@ -37,9 +37,12 @@ jobs:
               id: version
               shell: bash
               run: |
-                  VERSION="${GITHUB_REF_NAME#v}"
-                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-                  echo "Package version: $VERSION"
+                VERSION="${GITHUB_REF_NAME#NewTun.WebUISharp-v}"
+
+                echo "Tag: $GITHUB_REF_NAME"
+                echo "Package version: $VERSION"
+
+                echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
             - name: Download binaries
               run: |
