@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · Modern</title>
+    <!-- Font & icon (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="dashboard">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>Dashboard</span>
+        </div>
+        <nav class="nav">
+            <a href="#" class="active"><i class="fas fa-th-large"></i> Overview</a>
+            <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="#"><i class="fas fa-users"></i> Customers</a>
+            <a href="#"><i class="fas fa-file-invoice"></i> Invoices</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+        <div class="user-profile">
+            <img src="https://i.pravatar.cc/80?img=7" alt="avatar" />
+            <div>
+                <p class="name">NewTun - VinhTin-AQUA</p>
+                <p class="role">Administrator</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search..." />
+            </div>
+            <div class="header-actions">
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-envelope"></i>
+                <span class="avatar-small"><img src="https://i.pravatar.cc/40?img=7" alt="avatar" /></span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-dollar-sign"></i></div>
+                <div class="stat-info">
+                    <h3>Revenue</h3>
+                    <p class="value">$12.8M</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +15.2%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-shopping-cart"></i></div>
+                <div class="stat-info">
+                    <h3>Orders</h3>
+                    <p class="value">3,842</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +8.1%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>New Users</h3>
+                    <p class="value">1.2K</p>
+                    <span class="trend down"><i class="fas fa-arrow-down"></i> -2.3%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-star"></i></div>
+                <div class="stat-info">
+                    <h3>Rating</h3>
+                    <p class="value">4.9 ★</p>
+                    <span class="trend up"><i class="fas fa-arrow-up"></i> +0.6%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts + Data Table -->
+        <section class="charts-panel">
+            <div class="chart-box">
+                <div class="panel-header">
+                    <h3><i class="fas fa-chart-bar"></i> Revenue Overview</h3>
+                    <span class="badge">This Week</span>
+                </div>
+                <div class="chart-bars">
+                    <div class="bar-item"><span class="bar" style="height: 70%;"></span><span class="label">Mon</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 90%;"></span><span class="label">Tue</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 55%;"></span><span class="label">Wed</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 80%;"></span><span class="label">Thu</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 65%;"></span><span class="label">Fri</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 95%;"></span><span class="label">Sat</span></div>
+                    <div class="bar-item"><span class="bar" style="height: 45%;"></span><span class="label">Sun</span></div>
+                </div>
+            </div>
+
+            <div class="table-box">
+                <div class="panel-header">
+                    <h3><i class="fas fa-list-ul"></i> Recent Transactions</h3>
+                    <a href="#" class="link-more">View All</a>
+                </div>
+                <table class="recent-table">
+                    <thead>
+                    <tr><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Emily Johnson</td><td>MacBook Pro</td><td>$2,499</td><td><span class="status paid">Paid</span></td></tr>
+                    <tr><td>Michael Chen</td><td>iPhone 15</td><td>$1,299</td><td><span class="status pending">Pending</span></td></tr>
+                    <tr><td>Sarah Williams</td><td>AirPods Pro</td><td>$249</td><td><span class="status paid">Paid</span></td></tr>
+                    <tr><td>James Smith</td><td>iPad Air</td><td>$799</td><td><span class="status canceled">Canceled</span></td></tr>
+                    <tr><td>Lisa Park</td><td>Apple Watch</td><td>$429</td><td><span class="status paid">Paid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Dashboard · Sample Data</p>
+            <div>
+                <i class="fas fa-circle" style="color: #22c55e; font-size: 10px;"></i>
+                <span>Online</span>
+            </div>
+        </footer>
+    </main>
+</div>
+</body>
+</html>
