@@ -105,4 +105,8 @@ git push origin main
 
 git tag NewTun.WebUISharp-v1.0.0
 git push origin NewTun.WebUISharp-v1.0.0
+
+# delete tag
+git push origin --delete NewTun.WebUISharp-v1.0.0
+git tag -d NewTun.WebUISharp-v1.0.0
 ```
