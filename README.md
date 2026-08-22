@@ -37,7 +37,7 @@ WebUISharp/
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    
+
     <PackageId>NewTun.WebUISharp</PackageId>
     <Version>1.0.0</Version>
     <Authors>VinhTin-AQUA</Authors>
@@ -84,7 +84,6 @@ dotnet pack WebUISharp/WebUISharp.csproj -c Release -o ./packages --no-build
 
 ### Import nuget to project
 
-
 ```bash
 dotnet add package <package id> --version <version> --source ../MyCompany/packages
 
@@ -94,3 +93,16 @@ dotnet add package NewTun.WebUISharp --version 1.0.0 --source ../../../packages
 
 ## Publish nuget to nuget.org
 
+- .github/workflows/publish-nuget.yml
+
+## Gitflow
+
+```bash
+git add .
+git commit -m "Add new WebUI API"
+
+git push origin main
+
+git tag newtun.ImageSharp-v1.0.0
+git push origin newtun.ImageSharp-v1.0.0
+```

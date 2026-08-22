@@ -2,7 +2,8 @@ name: Publish WebUISharp
 
 on:
     push:
-        branches: ['main']
+        tags:
+            - 'newtun.*-v*'
 
 env:
     WebUISharpFileName: NewTun.WebUISharp.1.0.0.nupkg
@@ -52,7 +53,7 @@ jobs:
             - name: Pack nuget
               run: |
                   dotnet build -c Release
-                  dotnet pack src/WebUISharp/WebUISharp.csproj \
+                  dotnet pack WebUISharp/WebUISharp.csproj \
                     --configuration Release \
                     --no-build \
                     --output ./packages \
@@ -98,4 +99,3 @@ jobs:
                     --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
                     --source "https://api.nuget.org/v3/index.json" \
                     --skip-duplicate
-
