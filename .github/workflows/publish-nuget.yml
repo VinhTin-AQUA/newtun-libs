@@ -1,9 +1,9 @@
 name: Publish NewTun.WebUISharp
 
 on:
-  push:
-    tags:
-      - 'NewTun.WebUISharp-v*'
+    push:
+        tags:
+            - 'NewTun.WebUISharp-v*'
 
 permissions:
     contents: read
@@ -38,14 +38,12 @@ jobs:
               id: version
               shell: bash
               run: |
-                VERSION="${GITHUB_REF_NAME#NewTun.WebUISharp-v}"
+                  VERSION="${GITHUB_REF_NAME#NewTun.WebUISharp-v}"
 
-                echo "Git tag: $GITHUB_REF_NAME"
-                echo "Package version: $VERSION"
+                  echo "Git tag: $GITHUB_REF_NAME"
+                  echo "Package version: $VERSION"
 
-                echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-
-
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
             - name: Download binaries
               run: |
@@ -86,18 +84,26 @@ jobs:
             #
             # GitHub OIDC -> NuGet temporary API key
             # --------------------------------------------------
-            - name: NuGet login
-              id: nuget-login
-              uses: NuGet/login@v1
-              with:
-                  user: ${{ secrets.NUGET_USERNAME }}
+            # - name: NuGet login
+            #   id: nuget-login
+            #   uses: NuGet/login@v1
+            #   with:
+            #       user: ${{ secrets.NUGET_USERNAME }}
 
             # --------------------------------------------------
             # Push to NuGet.org
             # --------------------------------------------------
-            - name: Publish to NuGet.org
+            # - name: Publish to NuGet.org
+            #   run: |
+            #       dotnet nuget push ./packages/*.nupkg \
+            #         --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+            #         --source "https://api.nuget.org/v3/index.json" \
+            #         --skip-duplicate
+
+            - name: Push to NuGet
               run: |
                   dotnet nuget push ./packages/*.nupkg \
-                    --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
-                    --source "https://api.nuget.org/v3/index.json" \
+                    --api-key ${{ secrets.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json
                     --skip-duplicate
+                    
