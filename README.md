@@ -103,6 +103,6 @@ git commit -m "Add new WebUI API"
 
 git push origin main
 
-git tag newtun.ImageSharp-v1.0.0
-git push origin newtun.ImageSharp-v1.0.0
+git tag NewTun.ImageSharp-v1.0.0
+git push origin NewTun.ImageSharp-v1.0.0
 ```

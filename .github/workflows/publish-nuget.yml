@@ -1,13 +1,9 @@
 name: Publish WebUISharp
 
 on:
-    push:
-        tags:
-            - 'newtun.*-v*'
-
-env:
-    WebUISharpFileName: NewTun.WebUISharp.1.0.0.nupkg
-    WebUISharp_Version: PC-04-83-SecretCode_v1.0.0
+  push:
+    tags:
+      - 'NewTun.WebUISharp-v*'
 
 permissions:
     contents: read
@@ -95,7 +91,7 @@ jobs:
             # --------------------------------------------------
             - name: Publish to NuGet.org
               run: |
-                  dotnet nuget push ./packages/${WebUISharpFileName} \
+                  dotnet nuget push ./packages/*.nupkg \
                     --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
                     --source "https://api.nuget.org/v3/index.json" \
                     --skip-duplicate
