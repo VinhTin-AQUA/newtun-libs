@@ -8,6 +8,8 @@ class Program
     {
         var window = WebUI.CreateNewWindow();
         
+        WebUISharp
+        
         string rootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
         WebUI.WebuiSetRootFolder(window, rootPath);
         WebUI.WebuiSetMinimumSize(window, 1000, 600);

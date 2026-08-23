@@ -15,12 +15,12 @@ namespace WebUISharp
         internal IntPtr cookies;
 
         // Helper methods
-        internal string? GetElement()
+        public string? GetElement()
         {
             return Marshal.PtrToStringAnsi(element);
         }
 
-        internal string? GetCookies()
+        public string? GetCookies()
         {
             return Marshal.PtrToStringAnsi(cookies);
         }
