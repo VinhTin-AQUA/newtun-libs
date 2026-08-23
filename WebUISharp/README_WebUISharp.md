@@ -55,6 +55,17 @@ wwroot/
     └── index.html
 ```
 
+- .csproj
+
+```xml
+<ItemGroup>
+    <None Include="wwwroot\**\*">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </None>
+</ItemGroup>
+```
+
 - Program.cs
 
 ```cs
