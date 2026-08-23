@@ -129,8 +129,8 @@ git commit -m "Add new WebUI API"
 git push origin main
 
 # add tag
-git tag NewTun.WebUISharp-v1.0.3
-git push origin NewTun.WebUISharp-v1.0.3
+git tag NewTun.WebUISharp-v1.0.4
+git push origin NewTun.WebUISharp-v1.0.4
 
 # delete tag
 git push origin --delete NewTun.WebUISharp-v1.0.3
