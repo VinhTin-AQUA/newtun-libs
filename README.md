@@ -2,7 +2,8 @@
 
 ## Newtun Nugets
 
-- [NewTun.WebUISharp](WebUISharp/README_WebUISharp.md)
+- [NewTun.WebUISharp](WebUISharp/README_WebUISharp.md) - [nuget.org](https://www.nuget.org/packages/NewTun.WebUISharp)
+- [NewTun.CaesiumSharp](WebUISharp/README_CaesiumSharp.md) - [nuget.org](https://www.nuget.org/packages/NewTun.CaesiumSharp)
 
 ## How to build Nuget
 
@@ -128,7 +129,7 @@ git tag -d NewTun.WebUISharp-v1.0.3
 
 ```bash
 git add .
-git commit -m "Add new WebUI API"
+git commit -m "Add new CaesiumSharp"
 
 git push origin main
 

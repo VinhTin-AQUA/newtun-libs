@@ -13,7 +13,7 @@
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 
         <RepositoryUrl>https://github.com/VinhTin-AQUA/newtun-libs</RepositoryUrl>
-        <PackageReadmeFile>CaesiumSharp_README.md</PackageReadmeFile>
+        <PackageReadmeFile>README_CaesiumSharp.md</PackageReadmeFile>
     </PropertyGroup>
 
     <ItemGroup>
@@ -38,7 +38,7 @@
               PackagePath="runtimes\win-x64\native" />
 
         <!-- README -->
-        <None Include="CaesiumSharp_README.md"
+        <None Include="README_CaesiumSharp.md"
               Pack="true"
               PackagePath="" />
     </ItemGroup>
