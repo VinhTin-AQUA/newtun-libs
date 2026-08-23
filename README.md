@@ -107,6 +107,8 @@ dotnet add package NewTun.CaesiumSharp --version 1.0.0 --source ../../../package
 
 ## Gitflow
 
+- WebUISharp
+
 ```bash
 git add .
 git commit -m "Add new WebUI API"
@@ -114,10 +116,27 @@ git commit -m "Add new WebUI API"
 git push origin main
 
 # add tag
-git tag NewTun.WebUISharp-v1.0.0
-git push origin NewTun.WebUISharp-v1.0.0
+git tag NewTun.WebUISharp-v1.0.3
+git push origin NewTun.WebUISharp-v1.0.3
 
 # delete tag
-git push origin --delete NewTun.WebUISharp-v1.0.0
-git tag -d NewTun.WebUISharp-v1.0.0
+git push origin --delete NewTun.WebUISharp-v1.0.3
+git tag -d NewTun.WebUISharp-v1.0.3
+```
+
+- CaesiumSharp
+
+```bash
+git add .
+git commit -m "Add new WebUI API"
+
+git push origin main
+
+# add tag
+git tag NewTun.CaesiumSharp-v1.0.0
+git push origin NewTun.CaesiumSharp-v1.0.0
+
+# delete tag
+git push origin --delete NewTun.CaesiumSharp-v1.0.0
+git tag -d NewTun.CaesiumSharp-v1.0.0
 ```

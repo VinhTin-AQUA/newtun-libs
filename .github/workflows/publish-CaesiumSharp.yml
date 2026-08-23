@@ -1,0 +1,109 @@
+name: Publish NewTun.CaesiumSharp
+
+on:
+    push:
+        tags:
+            - 'NewTun.CaesiumSharp-v*'
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    publish-CaesiumSharp:
+        name: Build and Publish NewTun.CaesiumSharp
+        runs-on: ubuntu-latest
+
+        if: true
+        # if: false
+
+        permissions:
+            id-token: write
+            contents: read
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup .NET
+              uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: '8.0.x'
+
+            # --------------------------------------------------
+            # Get version from Git tag
+            # v1.2.3 -> 1.2.3
+            # --------------------------------------------------
+            - name: Get version
+              id: version
+              shell: bash
+              run: |
+                  VERSION="${GITHUB_REF_NAME#NewTun.CaesiumSharp-v}"
+
+                  echo "Git tag: $GITHUB_REF_NAME"
+                  echo "Package version: $VERSION"
+
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+            - name: Download binaries
+              run: |
+                  chmod +x ./download_prerequisites.sh
+                  ./download_prerequisites.sh
+
+            - name: Pack nuget
+              run: |
+                  dotnet build -c Release
+                  dotnet pack CaesiumSharp/CaesiumSharp.csproj \
+                    --configuration Release \
+                    --no-build \
+                    --output ./packages \
+                    -p:PackageVersion=${{ steps.version.outputs.version }}
+
+            - name: Show generated packages
+              run: |
+                  ls -lah ./packages
+
+            # - name: Verify package contents
+            #   run: |
+            #       set -e
+            #       PACKAGE=$(find ./packages -name "*.nupkg" | head -n 1)
+            #       echo "Package: $PACKAGE"
+
+            #       unzip -l "$PACKAGE"
+
+            #       echo "Checking Windows native binary..."
+            #       unzip -l "$PACKAGE" | grep "runtimes/win-x64/native/webui-2.dll"
+
+            #       echo "Checking Linux native binary..."
+            #       unzip -l "$PACKAGE" | grep "runtimes/linux-x64/native/libwebui-2.so"
+
+            #       echo "Package verification passed."
+
+            # --------------------------------------------------
+            # NuGet Trusted Publishing
+            #
+            # GitHub OIDC -> NuGet temporary API key
+            # --------------------------------------------------
+            # - name: NuGet login
+            #   id: nuget-login
+            #   uses: NuGet/login@v1
+            #   with:
+            #       user: ${{ secrets.NUGET_USERNAME }}
+
+            # --------------------------------------------------
+            # Push to NuGet.org
+            # --------------------------------------------------
+            # - name: Publish to NuGet.org
+            #   run: |
+            #       dotnet nuget push ./packages/*.nupkg \
+            #         --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+            #         --source "https://api.nuget.org/v3/index.json" \
+            #         --skip-duplicate
+
+            - name: Push to NuGet
+              run: |
+                  dotnet nuget push ./packages/*.nupkg \
+                    --api-key ${{ secrets.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json \
+                    --skip-duplicate
+                    
