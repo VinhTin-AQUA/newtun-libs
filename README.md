@@ -92,6 +92,18 @@ dotnet pack CaesiumSharp/CaesiumSharp.csproj -c Release -o ./packages --no-build
 
 ### Import nuget to project
 
+- need to clean cache if nuget of pre-version exists
+
+```bash
+dotnet nuget locals all --clear
+
+dotnet clean
+dotnet restore
+dotnet build
+```
+
+- add nuget to project
+
 ```bash
 dotnet add package <package id> --version <version> --source ../MyCompany/packages
 
