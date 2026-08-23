@@ -3,7 +3,7 @@
 ## Newtun Nugets
 
 - [NewTun.WebUISharp](WebUISharp/README_WebUISharp.md) - [nuget.org](https://www.nuget.org/packages/NewTun.WebUISharp)
-- [NewTun.CaesiumSharp](WebUISharp/README_CaesiumSharp.md) - [nuget.org](https://www.nuget.org/packages/NewTun.CaesiumSharp)
+- [NewTun.CaesiumSharp](CaesiumSharp/README_CaesiumSharp.md) - [nuget.org](https://www.nuget.org/packages/NewTun.CaesiumSharp)
 
 ## How to build Nuget
 
