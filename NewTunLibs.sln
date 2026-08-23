@@ -4,6 +4,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0EF753D6-5B2
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebUISharp", "WebUISharp\WebUISharp.csproj", "{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CaesiumSharp", "CaesiumSharp\CaesiumSharp.csproj", "{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -11,11 +13,16 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF} = {0EF753D6-5B27-4CA8-9581-AE124B957124}
+		{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2} = {0EF753D6-5B27-4CA8-9581-AE124B957124}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7ED49966-BE13-41D3-BC4A-A9931A8F1DDF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94E854CB-FAA4-4E6B-80FE-8DC8BA5EA2C2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

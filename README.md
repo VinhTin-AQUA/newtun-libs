@@ -81,9 +81,12 @@ WebUISharp/
 - build
 
 ```bash
+dotnet clean
+rm -rf bin/ obj/
 dotnet build -c Release
 
 dotnet pack WebUISharp/WebUISharp.csproj -c Release -o ./packages --no-build
+dotnet pack CaesiumSharp/CaesiumSharp.csproj -c Release -o ./packages --no-build
 ```
 
 ### Import nuget to project
@@ -93,6 +96,9 @@ dotnet add package <package id> --version <version> --source ../MyCompany/packag
 
 cd examples/WebUISharpExample/WebUISharpExample
 dotnet add package NewTun.WebUISharp --version 1.0.0 --source ../../../packages
+
+cd examples/CaesiumSharpExample/CaesiumSharpExample
+dotnet add package NewTun.CaesiumSharp --version 1.0.0 --source ../../../packages
 ```
 
 ## Publish nuget to nuget.org

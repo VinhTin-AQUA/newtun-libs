@@ -13,17 +13,24 @@ namespace WebUISharp
         /// </summary>
         public static void Bind(UIntPtr window, string element, NativeMethods.webui_interface_callback_t callback)
         {
-            // Alloc GCHandle để giữ delegate
-            var handle = GCHandle.Alloc(callback);
+            try
+            {
+                // Alloc GCHandle để giữ delegate
+                var handle = GCHandle.Alloc(callback);
             
-            if (!_handles.ContainsKey(window))
-                _handles[window] = new List<GCHandle>();
+                if (!_handles.ContainsKey(window))
+                    _handles[window] = new List<GCHandle>();
             
-            _handles[window].Add(handle);
+                _handles[window].Add(handle);
             
-            // Chuyển thành IntPtr và bind
-            IntPtr ptr = Marshal.GetFunctionPointerForDelegate(callback);
-            NativeMethods.webui_interface_bind(window, element, ptr);
+                // Chuyển thành IntPtr và bind
+                IntPtr ptr = Marshal.GetFunctionPointerForDelegate(callback);
+                NativeMethods.webui_interface_bind(window, element, ptr);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
+            }
         }
         
         /// <summary>
@@ -48,6 +55,7 @@ namespace WebUISharp
                     catch (Exception ex)
                     {
                         NativeMethods.webui_interface_set_response(w, en, $"Error: {ex.Message}");
+                        AppLogger.Error(ex, $"SendRaw: {ex.Message}");
                     }
                 });
             };
@@ -83,6 +91,7 @@ namespace WebUISharp
                     catch (Exception ex)
                     {
                         NativeMethods.webui_interface_set_response(w, en, $"Error: {ex.Message}");
+                        AppLogger.Error(ex, $"SendRaw: {ex.Message}");
                     }
                 });
             };
@@ -113,6 +122,7 @@ namespace WebUISharp
                     catch (Exception ex)
                     {
                         NativeMethods.webui_interface_set_response(w, en, $"Error: {ex.Message}");
+                        AppLogger.Error(ex, $"SendRaw: {ex.Message}");
                     }
                 });
             };

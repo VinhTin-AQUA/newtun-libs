@@ -431,14 +431,13 @@ FodyWeavers.xsd
 .vscode
 .idea
 
-WebUISharp/native/linux-x64/*
-!WebUISharp/native/linux-x64/**/.gitkeep
+native/linux-x64/*
+!native/linux-x64/**/.gitkeep
 
-WebUISharp/native/win-x64/*
-!WebUISharp/native/win-x64/**/.gitkeep
+native/win-x64/*
+!native/win-x64/**/.gitkeep
 
-QuickTools.Desktop/wwwroot/*
-!QuickTools.Desktop/wwwroot/.gitkeep
+
 
 
 

@@ -757,6 +757,10 @@ namespace WebUISharp
                 Marshal.Copy(jsonBytes, 0, ptr, jsonBytes.Length);
                 NativeMethods.webui_send_raw(window, function, ptr, (UIntPtr)jsonBytes.Length);
             }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
+            }
             finally
             {
                 Marshal.FreeHGlobal(ptr);
@@ -778,6 +782,10 @@ namespace WebUISharp
                 }
 
                 NativeMethods.webui_send_raw(window, function, ptr, (UIntPtr)totalSize);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
             }
             finally
             {
@@ -801,6 +809,10 @@ namespace WebUISharp
 
                 NativeMethods.webui_send_raw_client(ref e, function, ptr, (UIntPtr)totalSize);
             }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
+            }
             finally
             {
                 Marshal.FreeHGlobal(ptr);
@@ -816,6 +828,10 @@ namespace WebUISharp
                 Marshal.Copy(data, 0, ptr, data.Length);
                 NativeMethods.webui_send_raw(window, function, ptr, (UIntPtr)data.Length);
             }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
+            }
             finally
             {
                 Marshal.FreeHGlobal(ptr);
@@ -829,6 +845,10 @@ namespace WebUISharp
             {
                 Marshal.Copy(data, 0, ptr, data.Length);
                 NativeMethods.webui_send_raw_client(ref e, function, ptr, (UIntPtr)data.Length);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex, $"SendRaw: {ex.Message}");
             }
             finally
             {
