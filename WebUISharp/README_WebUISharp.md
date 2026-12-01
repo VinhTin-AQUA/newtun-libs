@@ -71,23 +71,150 @@ wwroot/
 ```cs
 using WebUISharp;
 
-static void Main(string[] args)
+namespace QuickTools.Windows
 {
-    var window = WebUI.CreateNewWindow();
+    internal class Program
+    {
+        private static void Main()
+        {
+            // create window
+            var window = WebUI.NewWindow();
+            
+            WebUIBinder.BindAsyncFunctionWithNullValue(window, "upscaleImage", UpscaleImageHandler.UpscaleImage);
+            WebUIBinder.BindAsyncFunctionWithNullValue(window, "libcaesiumCompressImage", LibcaesiumHandler.CompressImage);
+            
+            WebUIBinder.Bind(window, "openFolder", FolderHandler.OpenFolder);
+            
+            // Configuring for async
+            WebUI.SetConfig(WebuiConfig.asynchronous_response, true);
+            WebUI.SetEventBlocking(window, false);
+            
+            // Set root folder
+            string rootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+            WebUI.SetRootFolder(window, rootPath);
+            WebUI.SetMinimumSize(window, 1000, 600);
+            WebUI.SetSize(window, 1000, 600);
+            WebUI.SetCenter(window);
+            Console.WriteLine($"Root folder set to: {rootPath}");
+            
+            // Show window
+            // WebUIManager.Show(window, "/wwwroot/index.html");
+            WebUI.Show(window, "index.html");
 
-    string rootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-    WebUI.WebuiSetRootFolder(window, rootPath);
-    WebUI.WebuiSetMinimumSize(window, 1000, 600);
-    WebUI.WebuiSetSize(window, 1000, 600);
-    WebUI.WebuiSetCenter(window);
-    Console.WriteLine($"Root folder set to: {rootPath}");
-
-    // WebUI.Show(window, "/wwwroot/index.html");
-    WebUI.Show(window, "index.html");
-
-    // Wait
-    WebUI.WebUIWait();
+            // Wait
+            WebUI.Wait();
+        }
+    }
 }
+
+```
+
+- Handler
+
+```cs
+using WebUISharp;
+
+public class Notification<T>
+{
+    public string Action { get; set; } = "";
+    public bool IsSuccess { get; set; }
+    public string Title { get; set; } = "";
+    public string Message { get; set; } = "";   
+    public T Data { get; set; } = default!;
+}
+
+public static class GoogleSheetPasswordManagerHandler
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true
+    };
+    
+    public static async Task<object?> GetAll(UIntPtr window, UIntPtr event_type, IntPtr element,
+        UIntPtr event_number, UIntPtr bind_id)
+    {
+        var data = new Student();
+        
+        // returen data to client
+        return SendResponse(window, event_number, CreateResponse("GetAll", data));
+    }
+
+    public static async Task<object?> Create(UIntPtr window, UIntPtr event_type, IntPtr element,
+        UIntPtr event_number, UIntPtr bind_id)
+    {
+        // get request object from client
+        var request = ReadRequest<Student>(window, event_number);
+        if (request == null)
+        {
+            return SendResponse(window, event_number, CreateErrorResponse<Student>("Create", "Invalid request or API URL is not configured."));
+        }
+
+        var result = await StudentService.CreateAsync(request);
+
+        // send data to client
+        return SendResponse(window, event_number, CreateResponse("Create", result));
+    }
+
+    public static async Task<object?> Update(UIntPtr window, UIntPtr event_type, IntPtr element,
+        UIntPtr event_number, UIntPtr bind_id)
+    {
+        // get request object from client
+        var request = ReadRequest<Student>(window, event_number);
+
+        var result = await StudentService.UpdateAsync(request);
+
+        return SendResponse(window, event_number, CreateResponse("Update", result));
+    }
+
+    public static async Task<object?> Delete(UIntPtr window, UIntPtr event_type, IntPtr element,
+        UIntPtr event_number, UIntPtr bind_id)
+    {
+        // get request object from client
+        var request = ReadRequest<Student>(window, event_number);
+
+        var result = await StudentService.RemoveAsync(request);
+
+        return SendResponse(window, event_number, CreateResponse("Delete", result));
+    }
+
+    private static T? ReadRequest<T>(UIntPtr window, UIntPtr eventNumber) where T : class
+    {
+        var dataPtr = WebUI.InterfaceGetStringAt(window, eventNumber, UIntPtr.Zero);
+        var jsonData = WebUI.PtrToString(dataPtr);
+
+        return string.IsNullOrWhiteSpace(jsonData)
+            ? null
+            : JsonSerializer.Deserialize<T>(jsonData, JsonOptions);
+    }
+
+    private static WebUIResponse<T> CreateResponse<T>(string action, T? data, bool success = true,
+        string description = "")
+    {
+        return new WebUIResponse<T>
+        {
+            Action = action,
+            Title = action,
+            Description = description,
+            Success = success,
+            Data = data
+        };
+    }
+
+    private static WebUIResponse<T> CreateErrorResponse<T>(string action, string description)
+    {
+        return CreateResponse<T>(action, default, false, description);
+    }
+
+    private static WebUIResponse<T> SendResponse<T>(UIntPtr window, UIntPtr eventNumber,
+        WebUIResponse<T> response)
+    {
+        WebUI.InterfaceSetResponse(window, eventNumber, JsonSerializer.Serialize(response, JsonOptions));
+        return response;
+    }
+}
+    
 ```
 
 ### Callng c# function from UI
