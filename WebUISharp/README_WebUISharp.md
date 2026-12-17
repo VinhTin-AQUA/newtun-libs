@@ -226,6 +226,266 @@ public static class GoogleSheetPasswordManagerHandler
     
 ```
 
+- Advance
+
+```cs
+using WebUISharp;
+
+public class WebUIResponse<T>
+{
+	public string Title { get; set; } = string.Empty;
+	public string Description { get; set; } = string.Empty;
+	public string Action { get; set; } = string.Empty;
+	public bool Success { get; set; }
+	public T? Data { get; set; }
+}
+
+public static class ApplicationHandlers
+{
+	public static async Task<WebUIResponse<List<ApplicationInfo>>> SearchApps(
+		UIntPtr window,
+		UIntPtr event_type,
+		IntPtr element,
+		UIntPtr event_number,
+		UIntPtr bind_id)
+	{
+		const string action = "SearchApps";
+
+		// get request object from client
+		var request = WebUIHandler.ReadRequest<ApplicationRequestDto>(
+			window,
+			event_number,
+			AppJsonContext.Default.ApplicationRequestDto);
+
+		if (request == null)
+		{
+			return WebUIHandler.CreateErrorResponse<List<ApplicationInfo>>(action,
+				"Invalid request or API URL is not configured.");
+		}
+
+		var apps = await ApplicationScanner.GetInstalledApplications(request.AppName);
+		return WebUIHandler.CreateResponse(action, apps);
+	}
+
+	public static async Task<WebUIResponse<string>> FindExecutable(
+		UIntPtr window,
+		UIntPtr event_type,
+		IntPtr element,
+		UIntPtr event_number,
+		UIntPtr bind_id)
+	{
+		const string action = "FindExecutable";
+
+		var request = WebUIHandler.ReadRequest<ApplicationRequestDto>(
+			window,
+			event_number,
+			AppJsonContext.Default.ApplicationRequestDto);
+
+		if (request == null || string.IsNullOrWhiteSpace(request.AppName))
+		{
+			return WebUIHandler.CreateErrorResponse<string>(action, "AppName is required.");
+		}
+
+		var path = await ApplicationScanner.FindExecutable(request.AppName);
+		return WebUIHandler.CreateResponse(action, path);
+	}
+
+	public static Task<WebUIResponse<List<string>>> FindUserFiles(
+		UIntPtr window,
+		UIntPtr event_type,
+		IntPtr element,
+		UIntPtr event_number,
+		UIntPtr bind_id)
+	{
+		const string action = "FindUserFiles";
+
+		var request = WebUIHandler.ReadRequest<ApplicationRequestDto>(
+			window,
+			event_number,
+			AppJsonContext.Default.ApplicationRequestDto);
+
+		if (request == null || string.IsNullOrWhiteSpace(request.AppName))
+		{
+			return Task.FromResult(
+				WebUIHandler.CreateErrorResponse<List<string>>(action, "AppName is required."));
+		}
+
+		var files = ApplicationScanner.FindUserFiles(request.AppName);
+		return Task.FromResult(WebUIHandler.CreateResponse(action, files));
+	}
+
+	public static async Task<WebUIResponse<List<string>>> FindServices(
+		UIntPtr window,
+		UIntPtr event_type,
+		IntPtr element,
+		UIntPtr event_number,
+		UIntPtr bind_id)
+	{
+		const string action = "FindServices";
+
+		var request = WebUIHandler.ReadRequest<ApplicationRequestDto>(
+			window,
+			event_number,
+			AppJsonContext.Default.ApplicationRequestDto);
+
+		if (request == null || string.IsNullOrWhiteSpace(request.AppName))
+		{
+			return WebUIHandler.CreateErrorResponse<List<string>>(action, "AppName is required.");
+		}
+
+		var services = await ApplicationScanner.FindServices(request.AppName);
+		return WebUIHandler.CreateResponse(action, services);
+	}
+}
+
+public static class WebUIHandler
+{
+	public static T? ReadRequest<T>(
+		UIntPtr window,
+		UIntPtr eventNumber,
+		JsonTypeInfo<T> typeInfo)
+		where T : class
+	{
+		var dataPtr = WebUI.InterfaceGetStringAt(
+			window,
+			eventNumber,
+			UIntPtr.Zero);
+
+		var jsonData = WebUI.PtrToString(dataPtr);
+
+		return JsonHelper.Deserialize(jsonData, typeInfo);
+	}
+
+	public static WebUIResponse<T> CreateResponse<T>(
+		string action,
+		T? data,
+		bool success = true,
+		string description = "")
+	{
+		return new WebUIResponse<T>
+		{
+			Action = action,
+			Title = action,
+			Description = description,
+			Success = success,
+			Data = data
+		};
+	}
+
+	public static WebUIResponse<T> CreateErrorResponse<T>(
+		string action,
+		string description)
+	{
+		return CreateResponse<T>(
+			action,
+			default,
+			false,
+			description);
+	}
+}
+
+public static class WebUIBinding
+{
+	/// <summary>
+	///     Bind một hàm async và gửi DUY NHẤT một response về client.
+	///     Không dùng WebUIBinder.BindAsyncFunction/BindAsyncFunctionWithNullValue vì sau khi
+	///     handler trả về, wrapper serialize kết quả thêm một lần bằng reflection-based
+	///     System.Text.Json (đã bị tắt do PublishAot=true) rồi ghi "Error: ..." vào event,
+	///     đè lên response thật. Ngoài ra wrapper còn truyền bind_id thay vì event_number.
+	/// </summary>
+	public static void BindAsyncFunction<TResponse>(
+		UIntPtr window,
+		string functionName,
+		Func<UIntPtr, UIntPtr, IntPtr, UIntPtr, UIntPtr, Task<WebUIResponse<TResponse>>> handler,
+		JsonTypeInfo<WebUIResponse<TResponse>> typeInfo)
+	{
+		WebUIBinder.Bind(window, functionName,
+			(w, eventType, element, eventNumber, bindId) =>
+			{
+				_ = Task.Run(async () =>
+				{
+					WebUIResponse<TResponse> response;
+					try
+					{
+						response = await handler(w, eventType, element, eventNumber, bindId);
+					}
+					catch (Exception ex)
+					{
+						Console.Error.WriteLine($"[{functionName}] {ex}");
+
+						response = new WebUIResponse<TResponse>
+						{
+							Action = functionName,
+							Title = functionName,
+							Success = false,
+							Description = ex.Message
+						};
+					}
+
+					WebUI.InterfaceSetResponse(
+						w,
+						eventNumber,
+						JsonHelper.Serialize(response, typeInfo));
+				});
+			});
+	}
+}
+
+public static class HandlerRegistry
+{
+	/// <summary>
+	///     Đăng ký toàn bộ function cho phía JavaScript.
+	///     Tên function ở đây chính là tên dùng trong webui.call()/WebuiService.callJson().
+	/// </summary>
+	public static void RegisterAll(UIntPtr window)
+	{
+		WebUIBinding.BindAsyncFunction(window, "SearchApps",
+			ApplicationHandlers.SearchApps,
+			AppJsonContext.Default.WebUIResponseListApplicationInfo);
+
+		WebUIBinding.BindAsyncFunction(window, "FindExecutable",
+			ApplicationHandlers.FindExecutable,
+			AppJsonContext.Default.WebUIResponseString);
+
+		WebUIBinding.BindAsyncFunction(window, "FindUserFiles",
+			ApplicationHandlers.FindUserFiles,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "FindServices",
+			ApplicationHandlers.FindServices,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "Detect",
+			PackageManagerHandlers.Detect,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "GetInstalledPackages",
+			PackageManagerHandlers.GetInstalledPackages,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "FindRemainingFiles",
+			SystemCleanerHandlers.FindRemainingFiles,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "FindAllFiles",
+			SystemCleanerHandlers.FindAllFiles,
+			AppJsonContext.Default.WebUIResponseListString);
+
+		WebUIBinding.BindAsyncFunction(window, "GetOperatingSystem",
+			SystemInfoHandlers.GetOperatingSystem,
+			AppJsonContext.Default.WebUIResponseLinuxInfo);
+
+		WebUIBinding.BindAsyncFunction(window, "RequestRootPermission",
+			SystemInfoHandlers.RequestRootPermission,
+			AppJsonContext.Default.WebUIResponseBoolean);
+	}
+}
+
+// create window
+var window = WebUI.NewWindow();
+HandlerRegistry.RegisterAll(window);
+```
+
 ### Callng c# function from UI
 
 - You must be import webui.js in index.html
